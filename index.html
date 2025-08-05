@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSP App Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+  <section class="hero">
+    <!-- Background floating shapes -->
+    <div class="floating-shapes">
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+    </div>
+
+    <!-- Hero Image with glow effect -->
+    <div style="position: relative;">
+      <div class="image-glow"></div>
+      <img class="hero-image" src="https://stiinfras.com/images/south_2.png" alt="Hero Graphic">
+    </div>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+      <h1>ศูนย์รวมเว็บไซต์ RSP</h1>
+      <p>รวมเว็บไซต์และบริการขององค์กร เพื่อให้การเข้าถึงระบบต่าง ๆ เป็นเรื่องง่ายและไม่ซับซ้อน</p>
+    </div>
+
+
+  </section>
+  <main>
+    <div id="card-container" class="card-container"></div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-copyright">
+        &copy; 2025 RSP App Center.<u>ยุทธศาสตร์และแผน อุทยานวิทยาศาสตร์ภาคใต้<u>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    fetch("data.json")
+
+      .then(res => res.json())
+      .then(async data => {
+        const container = document.getElementById("card-container");
+
+        // ===== เตรียม Filter UI =====
+        const categoriesSet = new Set();
+        data.forEach(item => {
+          if (item.public !== false && Array.isArray(item.categories)) {
+            item.categories.forEach(cat => categoriesSet.add(cat));
+          }
+        });
+
+        const filterBar = document.createElement("div");
+        filterBar.className = "filter-bar";
+        filterBar.style = "display:flex; flex-wrap: wrap; justify-content:center; gap:1rem; margin:2rem auto; max-width:1000px; align-items:center; text-align:left;";
+
+        filterBar.innerHTML = `
+        <input type="text" id="searchInput" placeholder="🔍 ค้นหาชื่อเว็บไซต์..." style="padding: 0.6rem 1rem; border-radius: 8px; border: 1px solid #ccc; width: 250px;">
+        <select id="categoryFilter" style="padding: 0.6rem 1rem; border-radius: 8px; border: 1px solid #ccc;">
+          <option value="all">📁 ทุกหมวดหมู่</option>
+          ${[...categoriesSet].map(cat => `<option value="${cat}">${cat}</option>`).join('')}
+        </select>
+      `;
+        document.querySelector("main").insertAdjacentElement("beforebegin", filterBar);
+
+        // ===== Dashboard
+        const dashboard = document.createElement("section");
+        dashboard.className = "dashboard";
+        dashboard.innerHTML = `
+        <div class="dash-card">
+          <h3>🔗 ทั้งหมด</h3>
+          <p id="totalCount">0</p>
+        </div>
+        <div class="dash-card">
+          <h3>✅ เปิดใช้งานได้</h3>
+          <p id="activeCount">0</p>
+        </div>
+        <div class="dash-card">
+          <h3>⚠️ เปิดไม่ได้</h3>
+          <p id="errorCount">0</p>
+        </div>
+      `;
+        document.querySelector("main").insertAdjacentElement("beforebegin", dashboard);
+
+        // ===== renderCards =====
+        let active = 0;
+        let error = 0;
+
+        const renderCards = async (filterCat = "all", searchText = "") => {
+          container.innerHTML = "";
+          active = 0;
+          error = 0;
+
+          const visibleLinks = data.filter(item => item.public !== false);
+          const filtered = visibleLinks.filter(item => {
+            const matchCat = filterCat === "all" || (item.categories || []).includes(filterCat);
+            const matchText = item.title.toLowerCase().includes(searchText.toLowerCase());
+            return matchCat && matchText;
+          });
+
+          document.getElementById("totalCount").textContent = filtered.length;
+
+filtered.forEach(siteRaw => {
+  const site = {
+    title: siteRaw.title,
+    url: siteRaw.url,
+    subtitle: siteRaw.subtitle || '',
+    desc: siteRaw.desc || '',
+    categories: siteRaw.categories || [],
+    image: siteRaw.image || ''
+  };
+
+  // ถือว่าทุกลิงก์ที่ public เป็น active
+  active++;
+
+  let imageSection = '';
+  if (site.image && site.image.trim() !== '') {
+    imageSection = `<div class="image-wrapper"><img src="${site.image}" alt="${site.title}"></div>`;
+  } else {
+    imageSection = `<div class="image-wrapper alt"><div class="text-thumb">${site.title}</div></div>`;
+  }
+
+  const card = document.createElement("div");
+  card.className = "card fadeIn";
+  card.innerHTML = `
+    ${imageSection}
+    <div class="card-body">
+      <h3>${site.title}</h3>
+      <p style="font-size: 0.9rem; color: #666;">${site.subtitle}</p>
+      <p style="font-size: 0.95rem; color: #444;">${site.desc}</p>
+      <a href="${site.url}" target="_blank">🌐 เข้าชม</a>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+document.getElementById("activeCount").textContent = active;
+document.getElementById("errorCount").textContent = 0; // ยังไม่ทำ error check
+
+        };
+
+        // ===== load เริ่มต้น
+        renderCards();
+
+        // ===== Filter Events
+        document.getElementById("categoryFilter").addEventListener("change", () => {
+          const cat = document.getElementById("categoryFilter").value;
+          const txt = document.getElementById("searchInput").value;
+          renderCards(cat, txt);
+        });
+
+        document.getElementById("searchInput").addEventListener("input", () => {
+          const cat = document.getElementById("categoryFilter").value;
+          const txt = document.getElementById("searchInput").value;
+          renderCards(cat, txt);
+        });
+      });
+
+
+  </script>
+
+
+
+
+
+</body>
+
+</html>

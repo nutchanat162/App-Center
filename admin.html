@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f7f9fc;
+      margin: 0;
+      padding: 2rem;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    form, .controls {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      max-width: 800px;
+      margin: 1rem auto;
+    }
+    input, textarea, button, select {
+      font-size: 1rem;
+      padding: 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    form textarea, form button, form div {
+      grid-column: span 2;
+    }
+    button {
+      background: #4dc3ff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #38b0e7;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      background: #f0f4f8;
+      font-weight: bold;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0;
+      right: 0; bottom: 0;
+      background-color: #ccc;
+      border-radius: 24px;
+      transition: .4s;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: .4s;
+    }
+    input:checked + .slider {
+      background-color: #4caf50;
+    }
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+    .actions button {
+      font-size: 0.9rem;
+      margin-right: 0.3rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+      form {
+        grid-template-columns: 1fr;
+      }
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+      table {
+        font-size: 0.9rem;
+      }
+      table td,
+      table th {
+        padding: 0.5rem;
+      }
+      td textarea {
+        width: 100% !important;
+        box-sizing: border-box;
+      }
+      #toast {
+        width: calc(100% - 40px);
+        left: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Admin Panel</h1>
+<div id="toast" style="position: fixed; top: 20px; right: 20px; background: #4caf50; color: white; padding: 12px 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.15); display: none; z-index: 9999;"></div>
+
+<form id="addForm">
+  <input type="text" name="title" placeholder="ชื่อเว็บไซต์" required />
+  <input type="text" name="folder" placeholder="ชื่อโฟลเดอร์ เช่น: RSP-KS-2025" required />
+  <textarea name="desc" placeholder="คำอธิบายเพิ่มเติม"></textarea>
+  <select name="categories" required>
+    <option value="">เลือกหมวดหมู่</option>
+    <option value="ทุกฝ่าย">ทุกฝ่าย</option>
+    <option value="ผู้บริหาร">ผู้บริหาร</option>
+    <option value="ไอที">ไอที</option>
+    <option value="ยุทศาสตร์และแผน">ยุทศาสตร์และแผน</option>
+  </select>
+  <input type="text" name="image" placeholder="URL รูปภาพ (ถ้าเว้นว่างจะใช้ภาพจากเว็บ)" />
+  <label><input type="checkbox" name="public" checked /> แสดงต่อผู้ใช้</label>
+  <div style="display:flex; gap:10px;">
+    <button type="submit" id="addBtn">➕ เพิ่มเว็บไซต์</button>
+    <button type="button" id="updateBtn" style="display:none; background:#4CAF50;">💾 อัปเดตข้อมูล</button>
+  </div>
+</form>
+
+<div class="controls">
+  <input type="text" id="searchBox" placeholder="🔍 ค้นหาชื่อเว็บไซต์..." />
+  <select id="sortOption">
+    <option value="">🔃 เรียงลำดับ</option>
+    <option value="az">ชื่อ A-Z</option>
+    <option value="za">ชื่อ Z-A</option>
+    <option value="pub">เฉพาะ Public</option>
+    <option value="priv">เฉพาะ Private</option>
+  </select>
+</div>
+<div id="stats" style="max-width:800px; margin:1rem auto; display:flex; gap:1rem; justify-content:space-around; text-align:center;">
+  <div style="flex:1; background:#fff; padding:1rem; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+    <h3>ทั้งหมด</h3>
+    <p id="totalCount" style="font-size:1.5rem; font-weight:bold;">0</p>
+  </div>
+  <div style="flex:1; background:#e8f5e9; padding:1rem; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+    <h3>Public</h3>
+    <p id="publicCount" style="font-size:1.5rem; font-weight:bold;">0</p>
+  </div>
+  <div style="flex:1; background:#ffebee; padding:1rem; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+    <h3>Private</h3>
+    <p id="privateCount" style="font-size:1.5rem; font-weight:bold;">0</p>
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ชื่อ</th>
+      <th>URL</th>
+      <th>หมวดหมู่</th>
+      <th>สถานะ</th>
+      <th>จัดการ</th>
+    </tr>
+  </thead>
+  <tbody id="linkTableBody"></tbody>
+</table>
+
+<script>
+  function isSelected(value, selectedList = []) {
+    return selectedList.includes(value) ? 'selected' : '';
+  }
+
+  let links = [];
+  const baseURL = "https://strategic.stiinfras.com/";
+  let editIndex = null;
+
+  async function loadLinks() {
+    const res = await fetch("data.json");
+    links = await res.json();
+    renderTable();
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById("linkTableBody");
+    const searchText = document.getElementById("searchBox").value.toLowerCase();
+    const sortValue = document.getElementById("sortOption").value;
+    
+    let filtered = [...links].filter(l => l.title.toLowerCase().includes(searchText));
+    if (sortValue === "az") filtered.sort((a, b) => a.title.localeCompare(b.title));
+    if (sortValue === "za") filtered.sort((a, b) => b.title.localeCompare(a.title));
+    if (sortValue === "pub") filtered = filtered.filter(l => l.public);
+    if (sortValue === "priv") filtered = filtered.filter(l => !l.public);
+
+    tbody.innerHTML = '';
+    filtered.forEach(link => {
+      const originalIndex = links.indexOf(link);
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${link.title}</td>
+        <td><a href="${link.url}" target="_blank">${link.url}</a></td>
+        <td>${(link.categories || []).join(', ')}</td>
+        <td>
+          <label class="switch">
+            <input type="checkbox" ${link.public ? "checked" : ""} onchange="togglePublic(${originalIndex})">
+            <span class="slider"></span>
+          </label>
+        </td>
+        <td class="actions">
+          <button onclick="editLink(${originalIndex})">แก้ไข</button>
+          <button onclick="deleteLink(${originalIndex})">ลบ</button>
+        </td>
+      `;
+      tbody.appendChild(row);
+    });
+    document.getElementById("totalCount").textContent = links.length;
+document.getElementById("publicCount").textContent = links.filter(l => l.public).length;
+document.getElementById("privateCount").textContent = links.filter(l => !l.public).length;
+
+  }
+
+  function togglePublic(index) {
+    links[index].public = !links[index].public;
+    saveLinks().then(renderTable);
+  }
+
+  function deleteLink(index) {
+    if (confirm("ลบรายการนี้?")) {
+      links.splice(index, 1);
+      saveLinks().then(renderTable);
+    }
+  }
+
+  function editLink(index) {
+    const link = links[index];
+    editIndex = index;
+
+    document.querySelector('input[name="title"]').value = link.title;
+    document.querySelector('input[name="folder"]').value = link.url.replace(baseURL, '').replace('/', '');
+    document.querySelector('textarea[name="desc"]').value = link.desc;
+    document.querySelector('select[name="categories"]').value = link.categories[0] || '';
+    document.querySelector('input[name="image"]').value = link.image || '';
+    document.querySelector('input[name="public"]').checked = link.public;
+
+    document.getElementById("addBtn").style.display = "none";
+    document.getElementById("updateBtn").style.display = "inline-block";
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.getElementById("addForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const newLink = {
+      title: formData.get("title"),
+      url: baseURL + formData.get("folder") + "/",
+      desc: formData.get("desc"),
+      image: formData.get("image") || `https://image.thum.io/get/width/800/crop/600/${baseURL}${formData.get("folder")}/`,
+      categories: [formData.get("categories")],
+      public: formData.get("public") ? true : false
+    };
+    links.push(newLink);
+    await saveLinks();
+    form.reset();
+    renderTable();
+    showToast("✅ เพิ่มเว็บไซต์เรียบร้อย");
+  });
+
+  document.getElementById("updateBtn").addEventListener("click", async () => {
+    const form = document.getElementById("addForm");
+    const formData = new FormData(form);
+    const updatedLink = {
+      title: formData.get("title"),
+      url: baseURL + formData.get("folder") + "/",
+      desc: formData.get("desc"),
+      image: formData.get("image") || `https://image.thum.io/get/width/800/crop/600/${baseURL}${formData.get("folder")}/`,
+      categories: [formData.get("categories")],
+      public: formData.get("public") ? true : false
+    };
+    links[editIndex] = updatedLink;
+    editIndex = null;
+    await saveLinks();
+    form.reset();
+    renderTable();
+
+    document.getElementById("addBtn").style.display = "inline-block";
+    document.getElementById("updateBtn").style.display = "none";
+
+    showToast("✅ อัปเดตข้อมูลเรียบร้อย");
+  });
+
+  async function saveLinks() {
+    await fetch("save_links.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(links)
+    });
+  }
+
+  function showToast(message, color = "#4caf50") {
+    const toast = document.getElementById("toast");
+    toast.style.background = color;
+    toast.textContent = message;
+    toast.style.display = "block";
+    setTimeout(() => {
+      toast.style.display = "none";
+    }, 2500);
+  }
+
+  document.getElementById("searchBox").addEventListener("input", renderTable);
+  document.getElementById("sortOption").addEventListener("change", renderTable);
+
+  loadLinks();
+</script>
+
+</body>
+</html>

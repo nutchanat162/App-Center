@@ -1,0 +1,340 @@
+[
+    {
+        "title": "widgets",
+        "url": "https:\/\/strategic.stiinfras.com\/widgets\/",
+        "desc": "",
+        "image": "https:\/\/image.thum.io\/get\/width\/800\/crop\/600\/https:\/\/strategic.stiinfras.com\/widgets\/",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": false
+    },
+    {
+        "title": "progress",
+        "url": "https:\/\/strategic.stiinfras.com\/web-progress\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "Web-index",
+        "url": "https:\/\/strategic.stiinfras.com\/Web-index\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "RSP",
+        "url": "https:\/\/strategic.stiinfras.com\/RSP\/",
+        "desc": "",
+        "image": "https:\/\/image.thum.io\/get\/width\/800\/crop\/600\/https:\/\/strategic.stiinfras.com\/RSP\/",
+        "categories": [
+            "ไอที"
+        ],
+        "public": false
+    },
+    {
+        "title": "views",
+        "url": "https:\/\/strategic.stiinfras.com\/views\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": false
+    },
+    {
+        "title": "vendor1",
+        "url": "https:\/\/strategic.stiinfras.com\/vendor1\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": false
+    },
+    {
+        "title": "vendor",
+        "url": "https:\/\/strategic.stiinfras.com\/vendor\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": false
+    },
+    {
+        "title": "vagrant",
+        "url": "https:\/\/strategic.stiinfras.com\/vagrant\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": false
+    },
+    {
+        "title": "tests",
+        "url": "https:\/\/strategic.stiinfras.com\/tests\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": false
+    },
+    {
+        "title": "TEMP",
+        "url": "https:\/\/strategic.stiinfras.com\/TEMP\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "telephone99",
+        "url": "https:\/\/strategic.stiinfras.com\/telephone99\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "telephone",
+        "url": "https:\/\/strategic.stiinfras.com\/telephone\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "SRM",
+        "url": "https:\/\/strategic.stiinfras.com\/SRM\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "snack-menu",
+        "url": "https:\/\/strategic.stiinfras.com\/snack-menu\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "sitemap",
+        "url": "https:\/\/strategic.stiinfras.com\/sitemap\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "runtime",
+        "url": "https:\/\/strategic.stiinfras.com\/runtime\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": false
+    },
+    {
+        "title": "RSPSouth-Halal-Gateway2",
+        "url": "https:\/\/strategic.stiinfras.com\/RSPSouth-Halal-Gateway2\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "https:\/\/strategic.stiinfras.com\/RSPSouth-Halal-Gateway2\/images\/logo.png",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "RSPSouth-Halal-Gateway",
+        "url": "https:\/\/strategic.stiinfras.com\/RSPSouth-Halal-Gateway\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "RSP-KS-2025",
+        "url": "https:\/\/strategic.stiinfras.com\/RSP-KS-2025\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "https:\/\/strategic.stiinfras.com\/RSP-KS-2025\/images\/bg.jpg",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "Dashboads-scan",
+        "url": "https:\/\/strategic.stiinfras.com\/RSP-KS\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "old-inter-sme-services",
+        "url": "https:\/\/strategic.stiinfras.com\/old-inter-sme-services\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": false
+    },
+    {
+        "title": "old-03-26-halal-export-database",
+        "url": "https:\/\/strategic.stiinfras.com\/old-03-26-halal-export-database\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": false
+    },
+    {
+        "title": "Mock-UP-Web-PSUSP",
+        "url": "https:\/\/strategic.stiinfras.com\/Mock-UP-Web-PSUSP\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "lastest-halal-export-database",
+        "url": "https:\/\/strategic.stiinfras.com\/lastest-halal-export-database\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": false
+    },
+    {
+        "title": "inter-sme-services",
+        "url": "https:\/\/strategic.stiinfras.com\/inter-sme-services\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "https:\/\/strategic.stiinfras.com\/inter-sme-services\/assets\/images\/service1.png",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "halal-export-database",
+        "url": "https:\/\/strategic.stiinfras.com\/halal-export-database\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "https:\/\/strategic.stiinfras.com\/halal-export-database\/assets\/svg\/minimaincontent.svg",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "result form cloud",
+        "url": "https:\/\/strategic.stiinfras.com\/from-strategy\/",
+        "desc": "",
+        "image": "https:\/\/meetingkhonkaen.netlify.app\/images\/4.png",
+        "categories": [
+            "ไอที"
+        ],
+        "public": true
+    },
+    {
+        "title": "export-info-system2",
+        "url": "https:\/\/strategic.stiinfras.com\/export-info-system2\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "export-info-system",
+        "url": "https:\/\/strategic.stiinfras.com\/export-info-system\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "chart",
+        "url": "https:\/\/strategic.stiinfras.com\/chart\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    },
+    {
+        "title": "04-03halal-export-database",
+        "url": "https:\/\/strategic.stiinfras.com\/04-03halal-export-database\/",
+        "subtitle": "",
+        "desc": "",
+        "image": "",
+        "categories": [
+            "ทุกฝ่าย"
+        ],
+        "public": true
+    }
+]
